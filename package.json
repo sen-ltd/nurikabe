@@ -1,0 +1,19 @@
+{
+  "name": "nurikabe",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Nurikabe (ぬりかべ) with a constraint-propagation solver: paint the grid into numbered white islands and one connected black sea. Cells are UNKNOWN/WHITE/BLACK; sound rules run to a fixpoint (no 2x2 pool, sealed islands, and a reachability flood that blacks out any cell no clue can still claim), then a fewest-options backtracking search proves every bundled board has exactly one solution. TypeScript, no runtime deps.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.5"
+  },
+  "license": "MIT"
+}

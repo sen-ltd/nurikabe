@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nurikabe — a solver that proves each board has one sea</title>
+    <meta
+      name="description"
+      content="Nurikabe (ぬりかべ) with a constraint-propagation solver: paint the grid into numbered white islands and one connected, pool-free black sea. Cells are unknown/white/black; sound rules run to a fixpoint (no 2x2 pool, sealed islands, and a reachability flood that blacks out any cell no clue can still claim), then a fewest-options backtracking search proves every bundled board has exactly one solution."
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Nuri<span>kabe</span></h1>
+        <p class="sub">
+          Paint every cell <strong>sea</strong> (black) or <em>island</em>
+          (white). Each island is one connected white block holding
+          <strong>exactly one number</strong> — its size. Islands never touch
+          side-to-side, the sea is <strong>one connected sheet</strong>, and it
+          holds <strong>no 2×2 block</strong> of black. Click a cell to cycle
+          sea → island-mark → clear.
+        </p>
+      </header>
+
+      <div id="wrap">
+        <svg id="board" aria-label="nurikabe board"></svg>
+      </div>
+
+      <div class="hud">
+        <span id="status"></span>
+      </div>
+
+      <div class="controls">
+        <label>Board
+          <select id="puzzle"></select>
+        </label>
+        <button id="hint">Hint</button>
+        <button id="solve">Solve</button>
+        <button id="clear">Clear</button>
+      </div>
+
+      <p class="note">
+        The solver keeps a <strong>three-valued</strong> cell — unknown, white,
+        or black — and runs a <strong>sound propagation</strong> pass to a
+        <strong>fixpoint</strong> before it ever guesses. Four rules feed each
+        other: the <strong>pool rule</strong> (three blacks in a 2×2 force the
+        fourth white), the <strong>sealed island</strong> (a white region the
+        size of its clue blacks every neighbour), the <strong>merge / over-size
+        check</strong> (two clues in one region, or a region past its number, is
+        a dead end), and the key one — a <strong>reachability flood</strong> that
+        expands every clue outward through unknown cells within its remaining
+        budget and <strong>blacks out any cell no clue can still reach</strong>.
+        The flood is deliberately generous, so that deduction is always safe.
+        When logic stalls, a <strong>fewest-options search</strong> branches on
+        one cell, re-propagates, and counts solutions — every bundled board is
+        drawn as its own finished sea, and the test suite asserts the solver
+        re-derives <em>exactly one</em> answer.
+      </p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
