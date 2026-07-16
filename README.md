@@ -121,3 +121,11 @@ tools/generate.mts   — sea-first board generator
 ## License
 
 MIT
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/nurikabe/
+- 📝 記事: https://qiita.com/sen-ltd/items/f7d0c544c57b4d93fbd8
+- 📝 dev.to: https://dev.to/sendotltd/solving-nurikabe-with-constraint-propagation-three-valued-cells-a-reachability-flood-and-a-3a6l
+<!-- /sen-publish:links -->
